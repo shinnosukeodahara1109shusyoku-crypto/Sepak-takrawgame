@@ -1203,7 +1203,9 @@ function doKick(ent) {
   if (Math.abs(dx) < hitW && Math.abs(dy) < hitH) {
     rallyTouches++;
     const spd = (ent.isPlayer ? 13 : 13 * cpuDiff.kickMult) * 1.3;
-    const dir = ent.isPlayer ? (Math.abs(dx) < 5 ? 1 : (dx > 0 ? 1 : -1)) : -1;
+    // 人間操作のキャラは「向いている方向」に蹴る（後ろ向きで蹴れば後ろへ）。オフラインCPUは相手方向
+    const isHuman = ent.isPlayer || mode === 'host' || mode === 'guest';
+    const dir = isHuman ? ent.facing : -1;
     ball.vx = dir * spd * 0.7;
     ball.vy = -spd * 0.85;
     ball.spin = dir > 0 ? 6 : -6;
