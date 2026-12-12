@@ -2440,7 +2440,7 @@ function gameLoop(ts) {
     }
     netTimer++;
     if (webrtcConnected) {
-      if (netTimer % 2 === 0) {
+      if (true) { // 毎フレーム送信して相手の動きとボールを滑らかに
         sendViaChannel({
           type: 'state',
           ball: { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy, spin: ball.spin },
@@ -2507,7 +2507,7 @@ function gameLoop(ts) {
         gi.left !== lastSentGuestInput.left || gi.right !== lastSentGuestInput.right ||
         gi.jump !== lastSentGuestInput.jump || gi.kick !== lastSentGuestInput.kick ||
         gi.overhead !== lastSentGuestInput.overhead || gi.special !== lastSentGuestInput.special;
-      if (changed || netTimer % 3 === 0) {
+      if (changed || netTimer % 2 === 0) {
         if (webrtcConnected) {
           sendViaChannel({ type: 'input', input: gi });
         } else if (roomRef) {
