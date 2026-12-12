@@ -2433,6 +2433,10 @@ function lockstepUpdate() {
   lsLastTime = now;
 
   let steps = 0;
+  // RTTに応じて入力遅延を自動調整（足りなければ増やす＝カクつき防止。増やす方向のみで安全）
+  const oneWayTicks = Math.ceil(((netLatency.rtt || 0) / 2) / TICK_MS);
+  const desiredDelay = Math.min(16, oneWayTicks + 3);
+  if (desiredDelay > lsInputDelay) lsInputDelay = desiredDelay;
   while (lsAccum >= TICK_MS && steps < 6) {    // 自分の入力を「lsTick + 遅延」のtickへサンプル＆送信
     const target = lsTick + lsInputDelay;
     while (lsSampleTick < target) {
